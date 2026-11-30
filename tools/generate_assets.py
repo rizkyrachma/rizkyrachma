@@ -558,6 +558,15 @@ THEMES = {
         chip_bd="#30363D",
         mute="#30363D",
         green="#3FB950",
+        bar_primary_top="#FFA07A",
+        bar_primary_left="#E06C53",
+        bar_primary_right="#B84C35",
+        bar_secondary_top="#FFD166",
+        bar_secondary_left="#F1B656",
+        bar_secondary_right="#B8860B",
+        bar_other_top="#38434F",
+        bar_other_left="#222831",
+        bar_other_right="#161B22",
     ),
     "light": dict(
         bg="#FFFFFF",
@@ -572,6 +581,15 @@ THEMES = {
         chip_bd="#D0D7DE",
         mute="#D0D7DE",
         green="#1A7F37",
+        bar_primary_top="#F87171",
+        bar_primary_left="#EF4444",
+        bar_primary_right="#B91C1C",
+        bar_secondary_top="#FBBF24",
+        bar_secondary_left="#F59E0B",
+        bar_secondary_right="#B45309",
+        bar_other_top="#D1D5DB",
+        bar_other_left="#9CA3AF",
+        bar_other_right="#6B7280",
     ),
 }
 
@@ -656,11 +674,26 @@ class Svg:
         d = [rd(x, y, dot, dot) for x in range(int(x0), int(x1), step)]
         s.path("".join(d), fill)
 
+    def dotted_line_v(s, x, y0, y1, step=6, dot=2, fill=None):
+        if fill is None:
+            fill = s.T["mute"]
+        d = [rd(x, y, dot, dot) for y in range(int(y0), int(y1), step)]
+        s.path("".join(d), fill)
+
+    def iso_bar(s, x, y, w, d, h, top_col, left_col, right_col):
+        hw = w // 2
+        top = f"M{x} {y - h - d} L{x + hw} {y - h} L{x} {y - h + d} L{x - hw} {y - h} Z"
+        left = f"M{x - hw} {y - h} L{x} {y - h + d} V{y + d} L{x - hw} {y} Z"
+        right = f"M{x} {y - h + d} L{x + hw} {y - h} V{y} L{x} {y + d} Z"
+        s.path(top, top_col)
+        s.path(left, left_col)
+        s.path(right, right_col)
+
     def chip(s, x, y, label, hl=False, u=1):
         T = s.T
         pad = 12 if u == 1 else 14
         w = tw(label, u) + pad
-        h = 7*u + (8 if u == 1 else 8)
+        h = 7*u + 8
         s.box(x, y, w, h, T["acc"] if hl else T["chip_bg"], T["acc"] if hl else T["chip_bd"], u=1)
         fg = T["onacc"] if hl else (T["fg"] if u >= 2 else T["sub"])
         s.text(x + pad//2, y + 4, label, u, fg)
@@ -770,18 +803,12 @@ def button(tn, label, primary=False):
 
 
 PROJECTS = [
-    ("01", "SM SPORT CENTER", "LIVE",
-     ["COURT BOOKING PLATFORM WITH QRIS PAYMENT", "AND REAL-TIME DOUBLE-BOOKING PREVENTION"],
-     ["NEXT.JS", "DRIZZLE", "POSTGRESQL", "TAILWIND"]),
-    ("02", "KAS AGUSTUSAN RT3", "ACTIVE",
-     ["COMMUNITY TREASURY & FINANCIAL MANAGEMENT", "WITH INTERACTIVE ORG CHART & AUDIT LOGS"],
-     ["NEXT.JS", "MONGODB", "NEXTAUTH"]),
-    ("03", "DISCORD BOT", "IN PROGRESS",
-     ["ALL-IN-ONE SERVER AUTOMATION ENGINE WITH", "WEB-BASED NEXT.JS ADMIN DASHBOARD"],
-     ["DISCORD.JS", "PRISMA", "RAILWAY"]),
-    ("04", "ISLAND CRITTERS", "IN DEV",
-     ["COZY MULTIPLAYER ADVENTURE GAME FOCUSED", "ON CATCHING AND TRADING CRITTERS"],
-     ["ROBLOX", "LUAU", "BLENDER"]),
+    ("01", "SCRAPING ARTIKEL NEWS", "ACTIVE",
+     ["AGRO-NEWS SCRAPING PIPELINE WITH AI FILTERING", "SPOKESPERSON ENTITY MAPPER & EXCEL EXPORT"],
+     ["PYTHON", "GEMINI API", "EXA.AI", "PANDAS"]),
+    ("02", "SERKOM BNSP SPORT CENTER", "CERTIFIED",
+     ["COURT RESERVATION & VENUE MANAGEMENT SYSTEM", "SUPABASE POSTGRESQL BACKEND, PDF & EXCEL EXPORT"],
+     ["REACT 19", "VITE", "SUPABASE", "TAILWIND"]),
 ]
 
 
@@ -800,7 +827,7 @@ def project(tn, i):
     sw = tw(status, 1) + 10
     sh = 14
     sx = W - 16 - sw
-    is_live = status == "LIVE"
+    is_live = status in ("LIVE", "ACTIVE", "CERTIFIED")
     s.box(sx, 10, sw, sh, T["acc"] if is_live else T["chip_bg"], T["acc"] if is_live else T["chip_bd"], u=1)
     s.text(sx + 5, 13, status, 1, T["onacc"] if is_live else T["sub"])
 
@@ -819,36 +846,68 @@ def project(tn, i):
     return s.out()
 
 
-STACK_ROWS = [
-    ("LANGUAGES", ["HTML5", "CSS3", "JAVASCRIPT", "PHP", "PYTHON", "JAVA", "LUAU"]),
-    ("FRAMEWORKS", ["LARAVEL", "NEXT.JS", "NODE.JS", "TAILWIND"]),
-    ("DATABASES", ["MYSQL", "POSTGRESQL", "MONGODB"]),
-    ("NETWORKING", ["MIKROTIK MTCNA*", "ROUTING & SWITCHING", "IT SUPPORT"]),
-    ("TOOLS & AI", ["GIT", "GITHUB", "VS CODE", "FIGMA", "OPENCV*"]),
+LANG_DATA = [
+    ("PY", 2, 75, "bar_primary"),
+    ("TS", 2, 75, "bar_secondary"),
+    ("PHP", 2, 75, "bar_other"),
+    ("JS", 1, 38, "bar_other"),
+    ("HTML", 1, 38, "bar_other"),
+    ("SQL", 1, 38, "bar_other"),
+]
+
+STACK_SECTIONS = [
+    ("01", "BACKEND SYSTEMS", "PYTHON · LARAVEL · SUPABASE · POSTGRESQL · MYSQL"),
+    ("02", "PRODUCT INTERFACE", "TYPESCRIPT · JAVASCRIPT · REACT 19 · NEXT.JS · TAILWIND CSS"),
+    ("03", "WORKFLOW & OPS", "GIT · GITHUB ACTIONS · VITE · REST API · DOCKER"),
+    ("04", "EXTENDING NEXT", "MIKROTIK MTCNA · COMPUTER VISION · OPENCV · AI AGENTS"),
 ]
 
 
 def skills(tn):
     T = THEMES[tn]
-    W, H = 800, 196
-    s = Svg(W, H, "Tech Stack & Core Competencies", T)
+    W, H = 800, 244
+    s = Svg(W, H, "Language Distribution & Working Stack", T)
     s.box(0, 0, W, H, T["card_bg"], T["border"], u=2)
 
-    # Header bar
-    s.text(20, 12, "[ TECH STACK & TOOLS ]", 2, T["acc"])
-    s.text(W - 20, 14, "* CERTIFIED / SPECIALIZED", 1, T["acc"], anchor="r")
-    s.dotted_line(20, W - 20, 30, step=6, dot=2)
+    # ==================== LEFT PANE: Language Distribution ====================
+    s.text(24, 16, "LANGUAGE DISTRIBUTION", 2, T["fg"])
+    s.text(376, 18, "6 ORIGINAL REPOS (8 PUBLIC)", 1, T["sub"], anchor="r")
+    s.dotted_line(24, 376, 34, step=6, dot=2)
 
-    # Categories
-    y = 42
-    for cat, items in STACK_ROWS:
-        s.text(20, y + 6, cat, 1, T["sub"])
-        cx = 145
-        for item in items:
-            hl = item.endswith("*")
-            lab = item.rstrip("*")
-            cx += s.chip(cx, y, lab, hl=hl, u=2) + 6
-        y += 28
+    baseline_y = 176
+    bar_w, bar_d = 26, 6
+    for i, (lab, count, height, col_key) in enumerate(LANG_DATA):
+        cx = 52 + i * 55
+        top_col = T[f"{col_key}_top"]
+        left_col = T[f"{col_key}_left"]
+        right_col = T[f"{col_key}_right"]
+
+        s.iso_bar(cx, baseline_y, bar_w, bar_d, height, top_col, left_col, right_col)
+
+        # Number on top of bar
+        s.text(cx, baseline_y - height - bar_d - 12, str(count), 2, T["fg"], anchor="m")
+
+        # Label below bar
+        s.text(cx, baseline_y + bar_d + 10, lab, 1, T["sub"], anchor="m")
+
+    # Source attribution at bottom
+    s.text(24, 224, "SOURCE: GITHUB.COM/RIZKYRACHMA PUBLIC REPOS · 2026", 1, T["sub"])
+
+    # ==================== CENTER DIVIDER ====================
+    s.dotted_line_v(395, 16, 228, step=6, dot=2)
+
+    # ==================== RIGHT PANE: Working Stack ====================
+    s.text(415, 16, "WORKING STACK", 2, T["fg"])
+    s.text(776, 18, "DAILY TOOLS", 1, T["acc"], anchor="r")
+    s.dotted_line(415, 776, 34, step=6, dot=2)
+
+    for i, (num, cat, items) in enumerate(STACK_SECTIONS):
+        y = 44 + i * 46
+        s.text(415, y + 3, num, 1, T["acc"])
+        s.text(438, y, cat, 2, T["fg"])
+        s.text(438, y + 20, items, 1, T["sub"])
+        if i < len(STACK_SECTIONS) - 1:
+            s.dotted_line(415, 776, y + 36, step=6, dot=2)
 
     return s.out()
 
@@ -880,7 +939,7 @@ def main():
             "btn-repos": button(tn, "REPOSITORIES", True),
             "btn-email": button(tn, "EMAIL ME", False),
             "btn-live": button(tn, "LIVE DEMO", False),
-            "sec-repo": section(tn, "01", "SELECTED REPOSITORIES", "[ 4 PROJECTS ]"),
+            "sec-repo": section(tn, "01", "SELECTED REPOSITORIES", "[ 2 PROJECTS ]"),
             "sec-activity": section(tn, "02", "ACTIVITY & CONTRIBUTIONS", "[ 12H SYNC ]"),
             "sec-stack": section(tn, "03", "TECH STACK & TOOLS", "[ INVENTORY ]"),
             "skills": skills(tn),

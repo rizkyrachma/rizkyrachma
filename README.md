@@ -20,7 +20,7 @@
   <img src="assets/btn-email-light.svg" alt="Email Me" width="258">
 </picture>
 </a>
-<a href="https://rrpsmsports.vercel.app">
+<a href="https://github.com/rizkyrachma/SerkomBNSP_SportCenter">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/btn-live-dark.svg">
   <img src="assets/btn-live-light.svg" alt="Live Demo" width="258">
@@ -37,29 +37,16 @@
 
 <br>
 
-<a href="https://rrpsmsports.vercel.app">
+<a href="https://github.com/rizkyrachma/scraping-artikel-news">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg">
-  <img src="assets/project-1-light.svg" alt="SM Sport Center" width="395">
+  <img src="assets/project-1-light.svg" alt="Scraping Artikel News" width="395">
 </picture>
 </a>
-<a href="https://github.com/rizkyrachma?tab=repositories">
+<a href="https://github.com/rizkyrachma/SerkomBNSP_SportCenter">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg">
-  <img src="assets/project-2-light.svg" alt="Kas Agustusan RT3" width="395">
-</picture>
-</a>
-
-<a href="https://github.com/rizkyrachma?tab=repositories">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg">
-  <img src="assets/project-3-light.svg" alt="Discord Bot" width="395">
-</picture>
-</a>
-<a href="https://github.com/rizkyrachma?tab=repositories">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg">
-  <img src="assets/project-4-light.svg" alt="Island Critters" width="395">
+  <img src="assets/project-2-light.svg" alt="Serkom BNSP Sport Center" width="395">
 </picture>
 </a>
 
@@ -90,7 +77,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
-  <img src="assets/skills-light.svg" alt="Tech Stack and Core Competencies" width="800">
+  <img src="assets/skills-light.svg" alt="Language Distribution & Working Stack" width="800">
 </picture>
 
 <br><br>
