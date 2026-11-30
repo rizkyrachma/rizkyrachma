@@ -881,16 +881,15 @@ STACK_SECTIONS = [
 
 def skills(tn):
     T = THEMES[tn]
-    W, H = 800, 200
+    W, H = 800, 206
     s = Svg(W, H, "Language Distribution & Working Stack", T)
     s.box(0, 0, W, H, T["card_bg"], T["border"], u=3)
 
     # Left pane: Language Distribution
-    s.text(24, 14, "LANGUAGE DISTRIBUTION", 1, T["fg"])
-    s.text(376, 14, "6 ORIGINAL REPOS (8 PUBLIC)", 1, T["sub"], anchor="r")
-    s.dotted_line(24, 376, 28, step=6, dot=2)
+    s.text(24, 16, "LANGUAGE DISTRIBUTION", 1, T["fg"])
+    s.text(380, 16, "6 REPOS (8 PUBLIC)", 1, T["sub"], anchor="r")
 
-    baseline_y = 142
+    baseline_y = 146
     bar_w, bar_d = 22, 5
     for i, (lab, count, height, col_key) in enumerate(LANG_DATA):
         cx = 52 + i * 55
@@ -901,26 +900,26 @@ def skills(tn):
         s.iso_bar(cx, baseline_y, bar_w, bar_d, height, top_col, left_col, right_col)
 
         # Number on top of bar
-        s.text(cx, baseline_y - height - bar_d - 10, str(count), 1, T["fg"], anchor="m")
+        s.text(cx, baseline_y - height - bar_d - 9, str(count), 1, T["fg"], anchor="m")
 
         # Label below bar
         s.text(cx, baseline_y + bar_d + 8, lab, 1, T["sub"], anchor="m")
 
     # Source attribution at bottom
-    s.text(24, 180, "SOURCE: GITHUB.COM/RIZKYRACHMA PUBLIC REPOS // 2026", 1, T["sub"])
+    s.text(24, 184, "SOURCE: GITHUB.COM/RIZKYRACHMA PUBLIC REPOS // 2026", 1, T["sub"])
 
     # Center vertical divider
-    s.dotted_line_v(395, 14, 186, step=6, dot=2)
+    s.dotted_line_v(395, 16, 186, step=6, dot=2)
 
     # Right pane: Working Stack
-    s.text(415, 14, "WORKING STACK", 1, T["fg"])
-    s.text(776, 14, "DAILY TOOLS", 1, T["acc"], anchor="r")
-    s.dotted_line(415, 776, 28, step=6, dot=2)
+    s.text(415, 16, "WORKING STACK", 1, T["fg"])
+    s.text(776, 16, "DAILY TOOLS", 1, T["acc"], anchor="r")
 
     for i, (num, cat, items) in enumerate(STACK_SECTIONS):
-        y = 38 + i * 36
-        s.text(415, y, f"{num} {cat}", 1, T["fg"])
-        s.text(415, y + 14, items, 1, T["sub"])
+        y = 42 + i * 36
+        s.text(415, y, num, 1, T["acc"])
+        s.text(435, y, cat, 1, T["fg"])
+        s.text(435, y + 14, items, 1, T["sub"])
         if i < len(STACK_SECTIONS) - 1:
             s.dotted_line(415, 776, y + 27, step=6, dot=2)
 
