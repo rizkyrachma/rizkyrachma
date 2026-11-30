@@ -1,80 +1,130 @@
-# Rizky Rachma Putri
+<div align="center">
 
-<p align="left">
-  <img src="https://komarev.com/ghpvc/?username=rizkyrachma&label=Profile%20Views&color=0e75b6&style=flat" alt="Profile Views" />
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" alt="Rizky Rachma Putri, IT student focused on network administration and web development. Pixel art banner." width="100%">
+</picture>
 
-**Information Technology Student | Network Administration & Web Development**
+<a href="https://github.com/rizkyrachma?tab=repositories">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-repos-dark.svg">
+  <img src="assets/btn-repos-light.svg" alt="Browse repositories" width="240">
+</picture>
+</a>
+<a href="mailto:rizkyrachma292@gmail.com">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg">
+  <img src="assets/btn-email-light.svg" alt="Email Rizky" width="240">
+</picture>
+</a>
+<a href="https://rrpsmsports.vercel.app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-live-dark.svg">
+  <img src="assets/btn-live-light.svg" alt="Open the SM Sport Center live demo" width="240">
+</picture>
+</a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-profile-dark.svg">
+  <img src="assets/sec-profile-light.svg" alt="Section 01: Player profile" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/player-card-dark.svg">
+  <img src="assets/player-card-light.svg" alt="Player card. Rizky Rachma Putri, IT student at Bina Sarana Informatika University, Depok, Indonesia. Focus on networking, web development and computer vision." width="100%">
+</picture>
+
+</div>
 
 6th-semester IT student at Bina Sarana Informatika University with a foundation in computer networking, IT support, and computer vision. MikroTik Certified Network Associate (MTCNA) holder with hands-on experience in web development using PHP and Laravel.
 
----
+**Open to discuss:** web development, network administration, computer vision, and IT support.
 
-## About Me
+<div align="center">
 
-- 🎓 **Education** — Information Technology Student (6th Semester), Bina Sarana Informatika University
-- 💻 **Programming & Web** — HTML/CSS, JavaScript, PHP, Java, Python, Laravel, MySQL
-- 🌐 **Technical Skills** — Computer Networking, Routing & Switching, IT Support, Troubleshooting, Computer Vision
-- 🎨 **Design & Tools** — Figma, Adobe Photoshop, Adobe Premiere, Canva
-- ⚙️ **Development Tools** — Git, GitHub, VS Code, Netbeans
-- 📄 **Certified** — MikroTik Certified Network Associate (MTCNA), OpenCV Bootcamp (Certificate of Excellence, 100%)
-- 💬 **Open to Discuss** — Web development, network administration, computer vision, and IT support
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-work-dark.svg">
+  <img src="assets/sec-work-light.svg" alt="Section 02: Selected work" width="100%">
+</picture>
 
----
+<a href="https://rrpsmsports.vercel.app">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-1-dark.svg">
+  <img src="assets/project-1-light.svg" alt="Project 01: SM Sport Center, court booking with QRIS payment and double booking prevention, built with Next.js, Drizzle and PostgreSQL. Live." width="49%">
+</picture>
+</a>
+<a href="https://github.com/rizkyrachma?tab=repositories">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-2-dark.svg">
+  <img src="assets/project-2-light.svg" alt="Project 02: Kas Agustusan RT3, neighborhood committee funds manager with org chart view, built with Next.js, MongoDB and NextAuth." width="49%">
+</picture>
+</a>
+<a href="https://github.com/rizkyrachma?tab=repositories">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-3-dark.svg">
+  <img src="assets/project-3-light.svg" alt="Project 03: Discord bot, all-in-one server automation with a Next.js admin dashboard, built with discord.js, Prisma and Railway. In progress." width="49%">
+</picture>
+</a>
+<a href="https://github.com/rizkyrachma?tab=repositories">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/project-4-dark.svg">
+  <img src="assets/project-4-light.svg" alt="Project 04: Island Critters, a cozy Roblox game about catching and trading critters, built with Luau. In development." width="49%">
+</picture>
+</a>
 
-## Certifications
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-skills-dark.svg">
+  <img src="assets/sec-skills-light.svg" alt="Section 03: Skill tree" width="100%">
+</picture>
 
-- 🏅 **MikroTik Certified Network Associate (MTCNA)**
-- 🏅 **OpenCV University — OpenCV Bootcamp** (Certificate of Excellence, Grade: 100%)
-- 🏅 **Workshop UJIKOM Basis Data — G2Academy** (Certificate of Completion)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/skills-dark.svg">
+  <img src="assets/skills-light.svg" alt="Skill inventory. Web: HTML, CSS, JavaScript, PHP, Laravel, Next.js, Node.js. Code: Java, Python, Luau. Data: MySQL, PostgreSQL, MongoDB. Network: MikroTik MTCNA, routing and switching, IT support, troubleshooting. Vision: OpenCV, computer vision. Design: Figma, Photoshop, Premiere Pro, Canva, Draw.io. Tools: Git, GitHub, VS Code, NetBeans." width="100%">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-activity-dark.svg">
+  <img src="assets/sec-activity-light.svg" alt="Section 04: Activity" width="100%">
+</picture>
 
-## Publications
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/rizkyrachma/rizkyrachma/output/github-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/rizkyrachma/rizkyrachma/output/github-snake.svg" alt="Animated snake eating through the GitHub contribution graph, refreshed every 12 hours by GitHub Actions." width="100%">
+</picture>
 
-- Agustiani, S., Haryani, H., Junaidi, A., Putri, R. R., & Emiliana, M. R. (2025). *Comparative Optimization of EfficientNetB3, MobileNetV2, and ResNet50 for Waste Classification*. Jurnal Informatika, 12(2), 131–137. [Read Paper](https://jurnal.bsi.ac.id/index.php/ji/article/view/11888)
-- Firdaus, A. W., Danu Rizkyarto, M., & Rachma Putri, R. (2026). *Perbandingan Linear Regression, K-NN, dan Naive Bayes untuk Prediksi Kategori BMI*. Jurnal Media Informatika, 7(1), 1–6. [Read Paper](https://ejournal.sisfokomtek.org/index.php/jumin/article/view/7842)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/sec-record-dark.svg">
+  <img src="assets/sec-record-light.svg" alt="Section 05: Track record" width="100%">
+</picture>
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/record-dark.svg">
+  <img src="assets/record-light.svg" alt="Track record. MikroTik MTCNA, OpenCV University Bootcamp with Certificate of Excellence and grade 100 percent, Workshop UJIKOM Basis Data at G2Academy, and a 2025 paper in Jurnal Informatika." width="100%">
+</picture>
 
-## Connect With Me
+</div>
 
-<p align="left">
-  <a href="mailto:rizkyrachma292@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" />
-  </a>
-  <a href="https://rizkyrachma.github.io" target="_blank">
-    <img src="https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=todoist&logoColor=white" alt="Portfolio" />
-  </a>
-  <a href="https://twitter.com/joergennn" target="_blank">
-    <img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="Twitter" />
-  </a>
-  <a href="https://www.instagram.com/rizkyrachmaa/" target="_blank">
-    <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" />
-  </a>
-  <a href="https://discord.gg/5GWkNsd34N" target="_blank">
-    <img src="https://img.shields.io/badge/Discord-7289DA?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" />
-  </a>
-</p>
+Agustiani, S., Haryani, H., Junaidi, A., Putri, R. R., & Emiliana, M. R. (2025). *Comparative Optimization of EfficientNetB3, MobileNetV2, and ResNet50 for Waste Classification*. Jurnal Informatika, 12(2), 131–137. [Read Paper](#)
+<!-- Ganti (#) dengan link paper asli -->
 
----
+<div align="center">
 
-## Tech Stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <img src="assets/footer-light.svg" alt="Game on. Thanks for visiting. A pixel character walks toward a goal flag." width="100%">
+</picture>
 
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=html,css,javascript,php,laravel,mysql,java,python,figma,ps,git,github,vscode" alt="Tech Stack Icons" />
-</p>
+<a href="mailto:rizkyrachma292@gmail.com">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg">
+  <img src="assets/btn-email-light.svg" alt="Email Rizky" width="240">
+</picture>
+</a>
+<a href="https://github.com/rizkyrachma?tab=repositories">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/btn-repos-dark.svg">
+  <img src="assets/btn-repos-light.svg" alt="Browse repositories" width="240">
+</picture>
+</a>
 
----
-
-## GitHub Statistics
-
-<p align="left">
-  <img src="https://github-readme-stats.vercel.app/api?username=rizkyrachma&show_icons=true&theme=tokyonight&locale=en&hide_border=true" alt="GitHub Stats" height="165" />
-  &nbsp;&nbsp;
-  <img src="https://streak-stats.demolab.com/?user=rizkyrachma&theme=tokyonight&hide_border=true" alt="GitHub Streak Stats" height="165" />
-</p>
-
-<p align="left">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=rizkyrachma&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" height="165" />
-</p>
+</div>
