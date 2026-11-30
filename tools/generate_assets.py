@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate pixel-art SVG assets (dark + light) for GitHub profile README.
+"""Generate ultra-minimalist pixel-art SVG assets (dark + light) for GitHub profile README.
 Aligned with Pixel Art Design System:
 - Colors: primary #1A1A1A, secondary #4A4A4A, tertiary #0066FF, neutral #FFFFFF.
 - Typography: Press Start 2P inspired built-in 5x7 bitmap font.
-- Layout: 8px base grid, 8px notched/rounded corners, blocky retro aesthetic."""
+- Scale: Ultra-compact u=1 (7px) base typography, u=2 (14px) only for primary name."""
 import os, html
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
@@ -708,12 +708,12 @@ class Svg:
 
     def chip(s, x, y, label, hl=False, u=1):
         T = s.T
-        pad = 12 if u == 1 else 14
+        pad = 10
         w = tw(label, u) + pad
-        h = 7*u + 8
+        h = 7*u + 6
         s.box(x, y, w, h, T["acc"] if hl else T["chip_bg"], T["acc"] if hl else T["chip_bd"], u=2)
-        fg = T["onacc"] if hl else (T["fg"] if u >= 2 else T["sub"])
-        s.text(x + pad//2, y + 4, label, u, fg)
+        fg = T["onacc"] if hl else (T["fg"] if hl else T["sub"])
+        s.text(x + pad//2, y + 3, label, u, fg)
         return w
 
     def sprite(s, rows, pal, x, y, sc, anim=""):
@@ -755,67 +755,67 @@ def char_pal(T):
 
 def hero(tn):
     T = THEMES[tn]
-    W, H = 800, 160
+    W, H = 800, 130
     s = Svg(W, H, "Rizky Rachma Putri - IT Student | Network & Web Developer", T)
-    s.box(0, 0, W, H, T["card_bg"], T["border"], u=4)
+    s.box(0, 0, W, H, T["card_bg"], T["border"], u=3)
 
     # Top status bar
-    s.rect(20, 13, 6, 6, T["green"])
-    s.text(32, 12, "STATUS: ONLINE // AVAILABLE FOR OPPORTUNITIES", 1, T["sub"])
-    s.text(W - 20, 12, "DEPOK, ID // 2026", 1, T["sub"], anchor="r")
-    s.dotted_line(20, W - 20, 26, step=6, dot=2)
+    s.rect(20, 11, 5, 5, T["green"])
+    s.text(30, 10, "STATUS: ONLINE // AVAILABLE FOR OPPORTUNITIES", 1, T["sub"])
+    s.text(W - 20, 10, "DEPOK, ID // 2026", 1, T["sub"], anchor="r")
+    s.dotted_line(20, W - 20, 22, step=6, dot=2)
 
     # Left content
-    s.text(24, 38, "// IDENTITY // PLAYER_01", 1, T["acc"])
-    s.text(24, 54, "RIZKY RACHMA PUTRI", 3, T["fg"])
-    s.text(24, 86, "IT STUDENT // NETWORK & WEB DEVELOPER", 2, T["sub"])
+    s.text(24, 32, "// IDENTITY // PLAYER_01", 1, T["acc"])
+    s.text(24, 46, "RIZKY RACHMA PUTRI", 2, T["fg"])
+    s.text(24, 68, "IT STUDENT // NETWORK & WEB DEVELOPER", 1, T["sub"])
 
     # Badges row
     bx = 24
-    bx += s.chip(bx, 118, "UNIV. BINA SARANA INFORMATIKA", hl=False) + 8
-    bx += s.chip(bx, 118, "SEMESTER 6", hl=False) + 8
-    bx += s.chip(bx, 118, "MIKROTIK MTCNA", hl=True) + 8
-    bx += s.chip(bx, 118, "GPA 3.97", hl=False) + 8
+    bx += s.chip(bx, 90, "UNIV. BINA SARANA INFORMATIKA", hl=False) + 6
+    bx += s.chip(bx, 90, "SEMESTER 6", hl=False) + 6
+    bx += s.chip(bx, 90, "MIKROTIK MTCNA", hl=True) + 6
+    bx += s.chip(bx, 90, "GPA 3.97", hl=False) + 6
 
     # Right avatar box
-    aw, ah = 90, 110
-    ax, ay = W - aw - 20, 36
-    s.box(ax, ay, aw, ah, T["bg"], T["border"], u=3)
-    s.text(ax + aw//2, ay + 8, "AVATAR", 1, T["sub"], anchor="m")
-    s.dotted_line(ax + 8, ax + aw - 8, ay + 20, step=4, dot=1)
-    s.sprite(CHAR, char_pal(T), ax + (aw - 42)//2, ay + 32, 3, BOB)
+    aw, ah = 70, 84
+    ax, ay = W - aw - 20, 30
+    s.box(ax, ay, aw, ah, T["bg"], T["border"], u=2)
+    s.text(ax + aw//2, ay + 6, "AVATAR", 1, T["sub"], anchor="m")
+    s.dotted_line(ax + 6, ax + aw - 6, ay + 17, step=4, dot=1)
+    s.sprite(CHAR, char_pal(T), ax + (aw - 28)//2, ay + 26, 2, BOB)
 
     return s.out()
 
 
 def section(tn, num, title, tag=""):
     T = THEMES[tn]
-    W, H = 800, 32
+    W, H = 800, 24
     s = Svg(W, H, f"Section {num}: {title}", T)
-    s.rect(0, 8, 4, 16, T["acc"])
+    s.rect(0, 6, 3, 12, T["acc"])
     sec_text = f"// {num}. {title}"
-    s.text(14, 10, sec_text, 2, T["fg"])
+    s.text(12, 8, sec_text, 1, T["fg"])
 
-    x_start = 14 + tw(sec_text, 2) + 16
+    x_start = 12 + tw(sec_text, 1) + 14
     if tag:
-        s.text(W, 12, tag, 1, T["sub"], anchor="r")
-        x_end = W - tw(tag, 1) - 16
+        s.text(W, 8, tag, 1, T["sub"], anchor="r")
+        x_end = W - tw(tag, 1) - 14
     else:
         x_end = W
     if x_end > x_start:
-        s.dotted_line(x_start, x_end, 16, step=6, dot=2)
+        s.dotted_line(x_start, x_end, 12, step=6, dot=2)
     return s.out()
 
 
 def button(tn, label, primary=False):
     T = THEMES[tn]
-    W, H = 258, 38
+    W, H = 258, 30
     s = Svg(W, H, label, T)
     bg = T["acc"] if primary else T["card_bg"]
     bd = T["acc"] if primary else T["border"]
-    s.box(0, 0, W, H, bg, bd, u=3)
+    s.box(0, 0, W, H, bg, bd, u=2)
     fg = T["onacc"] if primary else T["fg"]
-    s.text(W // 2, 12, "> " + label, 2, fg, anchor="m")
+    s.text(W // 2, 11, "> " + label, 1, fg, anchor="m")
     return s.out()
 
 
@@ -832,44 +832,43 @@ PROJECTS = [
 def project(tn, i):
     T = THEMES[tn]
     num, name, status, desc, chips = PROJECTS[i]
-    W, H = 395, 130
+    W, H = 395, 105
     s = Svg(W, H, f"Project {num}: {name}", T)
     s.box(0, 0, W, H, T["card_bg"], T["border"], u=3)
 
     # Header row
-    s.text(16, 14, f"[{num}]", 1, T["acc"])
-    s.text(42, 11, name, 2, T["fg"])
+    s.text(16, 12, f"[{num}] {name}", 1, T["fg"])
 
     # Status tag
     sw = tw(status, 1) + 10
-    sh = 14
+    sh = 13
     sx = W - 16 - sw
     is_live = status in ("LIVE", "ACTIVE", "CERTIFIED")
-    s.box(sx, 10, sw, sh, T["acc"] if is_live else T["chip_bg"], T["acc"] if is_live else T["chip_bd"], u=1)
-    s.text(sx + 5, 13, status, 1, T["onacc"] if is_live else T["sub"])
+    s.box(sx, 9, sw, sh, T["acc"] if is_live else T["chip_bg"], T["acc"] if is_live else T["chip_bd"], u=1)
+    s.text(sx + 5, 12, status, 1, T["onacc"] if is_live else T["sub"])
 
     # Dotted divider
-    s.dotted_line(16, W - 16, 32, step=6, dot=2)
+    s.dotted_line(16, W - 16, 26, step=6, dot=2)
 
     # Description lines
     for j, line in enumerate(desc):
-        s.text(16, 46 + j*16, line, 1, T["sub"])
+        s.text(16, 36 + j*14, line, 1, T["sub"])
 
     # Tech chips
     cx = 16
     for c in chips:
-        cx += s.chip(cx, 92, c) + 6
+        cx += s.chip(cx, 72, c) + 6
 
     return s.out()
 
 
 LANG_DATA = [
-    ("PY", 2, 75, "bar_primary"),
-    ("TS", 2, 75, "bar_secondary"),
-    ("PHP", 2, 75, "bar_other"),
-    ("JS", 1, 38, "bar_other"),
-    ("HTML", 1, 38, "bar_other"),
-    ("SQL", 1, 38, "bar_other"),
+    ("PY", 2, 54, "bar_primary"),
+    ("TS", 2, 54, "bar_secondary"),
+    ("PHP", 2, 54, "bar_other"),
+    ("JS", 1, 27, "bar_other"),
+    ("HTML", 1, 27, "bar_other"),
+    ("SQL", 1, 27, "bar_other"),
 ]
 
 STACK_SECTIONS = [
@@ -882,17 +881,17 @@ STACK_SECTIONS = [
 
 def skills(tn):
     T = THEMES[tn]
-    W, H = 800, 244
+    W, H = 800, 200
     s = Svg(W, H, "Language Distribution & Working Stack", T)
-    s.box(0, 0, W, H, T["card_bg"], T["border"], u=4)
+    s.box(0, 0, W, H, T["card_bg"], T["border"], u=3)
 
     # Left pane: Language Distribution
-    s.text(24, 16, "LANGUAGE DISTRIBUTION", 2, T["fg"])
-    s.text(376, 18, "6 ORIGINAL REPOS (8 PUBLIC)", 1, T["sub"], anchor="r")
-    s.dotted_line(24, 376, 34, step=6, dot=2)
+    s.text(24, 14, "LANGUAGE DISTRIBUTION", 1, T["fg"])
+    s.text(376, 14, "6 ORIGINAL REPOS (8 PUBLIC)", 1, T["sub"], anchor="r")
+    s.dotted_line(24, 376, 28, step=6, dot=2)
 
-    baseline_y = 176
-    bar_w, bar_d = 26, 6
+    baseline_y = 142
+    bar_w, bar_d = 22, 5
     for i, (lab, count, height, col_key) in enumerate(LANG_DATA):
         cx = 52 + i * 55
         top_col = T[f"{col_key}_top"]
@@ -902,48 +901,47 @@ def skills(tn):
         s.iso_bar(cx, baseline_y, bar_w, bar_d, height, top_col, left_col, right_col)
 
         # Number on top of bar
-        s.text(cx, baseline_y - height - bar_d - 12, str(count), 2, T["fg"], anchor="m")
+        s.text(cx, baseline_y - height - bar_d - 10, str(count), 1, T["fg"], anchor="m")
 
         # Label below bar
-        s.text(cx, baseline_y + bar_d + 10, lab, 1, T["sub"], anchor="m")
+        s.text(cx, baseline_y + bar_d + 8, lab, 1, T["sub"], anchor="m")
 
     # Source attribution at bottom
-    s.text(24, 224, "SOURCE: GITHUB.COM/RIZKYRACHMA PUBLIC REPOS // 2026", 1, T["sub"])
+    s.text(24, 180, "SOURCE: GITHUB.COM/RIZKYRACHMA PUBLIC REPOS // 2026", 1, T["sub"])
 
     # Center vertical divider
-    s.dotted_line_v(395, 16, 228, step=6, dot=2)
+    s.dotted_line_v(395, 14, 186, step=6, dot=2)
 
     # Right pane: Working Stack
-    s.text(415, 16, "WORKING STACK", 2, T["fg"])
-    s.text(776, 18, "DAILY TOOLS", 1, T["acc"], anchor="r")
-    s.dotted_line(415, 776, 34, step=6, dot=2)
+    s.text(415, 14, "WORKING STACK", 1, T["fg"])
+    s.text(776, 14, "DAILY TOOLS", 1, T["acc"], anchor="r")
+    s.dotted_line(415, 776, 28, step=6, dot=2)
 
     for i, (num, cat, items) in enumerate(STACK_SECTIONS):
-        y = 44 + i * 46
-        s.text(415, y + 3, num, 1, T["acc"])
-        s.text(438, y, cat, 2, T["fg"])
-        s.text(438, y + 20, items, 1, T["sub"])
+        y = 38 + i * 36
+        s.text(415, y, f"{num} {cat}", 1, T["fg"])
+        s.text(415, y + 14, items, 1, T["sub"])
         if i < len(STACK_SECTIONS) - 1:
-            s.dotted_line(415, 776, y + 36, step=6, dot=2)
+            s.dotted_line(415, 776, y + 27, step=6, dot=2)
 
     return s.out()
 
 
 def footer(tn):
     T = THEMES[tn]
-    W, H = 800, 64
+    W, H = 800, 48
     s = Svg(W, H, "Profile Footer", T)
-    s.box(0, 0, W, H, T["card_bg"], T["border"], u=3)
+    s.box(0, 0, W, H, T["card_bg"], T["border"], u=2)
 
     # Mini avatar on left
-    s.sprite(CHAR, char_pal(T), 20, 14, 2)
+    s.sprite(CHAR, char_pal(T), 16, 5, 2)
 
     # Footer text
-    s.text(60, 16, "RIZKY RACHMA PUTRI // GITHUB PROFILE", 2, T["fg"])
-    s.text(60, 36, "OPEN FOR COLLABORATION // RIZKYRACHMA292@GMAIL.COM", 1, T["sub"])
+    s.text(48, 12, "RIZKY RACHMA PUTRI // GITHUB PROFILE", 1, T["fg"])
+    s.text(48, 26, "OPEN FOR COLLABORATION // RIZKYRACHMA292@GMAIL.COM", 1, T["sub"])
 
     # Blinking prompt on right
-    s.text(W - 20, 24, "SYSTEM: READY _", 2, T["acc"], anchor="r", anim=BLINK)
+    s.text(W - 20, 18, "SYSTEM: READY _", 1, T["acc"], anchor="r", anim=BLINK)
 
     return s.out()
 
@@ -969,7 +967,7 @@ def main():
             path = os.path.join(OUT, f"{name}-{tn}.svg")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(svg)
-    print("Generated all pixel art design system assets successfully!")
+    print("Generated all ultra-minimalist pixel assets successfully!")
 
 
 if __name__ == "__main__":
