@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Generate minimalist pixel-art SVG assets (dark + light) for GitHub profile README.
-Text is drawn from a built-in 5x7 bitmap font, so no web font is needed."""
+"""Generate pixel-art SVG assets (dark + light) for GitHub profile README.
+Aligned with Pixel Art Design System:
+- Colors: primary #1A1A1A, secondary #4A4A4A, tertiary #0066FF, neutral #FFFFFF.
+- Typography: Press Start 2P inspired built-in 5x7 bitmap font.
+- Layout: 8px base grid, 8px notched/rounded corners, blocky retro aesthetic."""
 import os, html
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
@@ -384,6 +387,15 @@ Z
 ..#..
 ..#..
 
+·
+.....
+.....
+..#..
+.###.
+..#..
+.....
+.....
+
 >
 #....
 .#...
@@ -546,50 +558,50 @@ for block in GLYPH_SRC.strip().split("\n\n"):
 
 THEMES = {
     "dark": dict(
-        bg="#0D1117",
-        card_bg="#161B22",
-        fg="#F0F6FC",
-        sub="#8B949E",
-        acc="#388BFD",
-        acc_dim="#1F6FEB",
+        bg="#1A1A1A",
+        card_bg="#242424",
+        fg="#FFFFFF",
+        sub="#A0A0A0",
+        acc="#0066FF",
+        acc_dim="#0052CC",
         onacc="#FFFFFF",
-        border="#30363D",
-        chip_bg="#21262D",
-        chip_bd="#30363D",
-        mute="#30363D",
-        green="#3FB950",
-        bar_primary_top="#FFA07A",
-        bar_primary_left="#E06C53",
-        bar_primary_right="#B84C35",
+        border="#3A3A3A",
+        chip_bg="#2D2D2D",
+        chip_bd="#4A4A4A",
+        mute="#4A4A4A",
+        green="#00E676",
+        bar_primary_top="#3385FF",
+        bar_primary_left="#0066FF",
+        bar_primary_right="#0052CC",
         bar_secondary_top="#FFD166",
         bar_secondary_left="#F1B656",
         bar_secondary_right="#B8860B",
-        bar_other_top="#38434F",
-        bar_other_left="#222831",
-        bar_other_right="#161B22",
+        bar_other_top="#4A4A4A",
+        bar_other_left="#333333",
+        bar_other_right="#242424",
     ),
     "light": dict(
         bg="#FFFFFF",
-        card_bg="#F6F8FA",
-        fg="#1F2328",
-        sub="#656D76",
-        acc="#0969DA",
-        acc_dim="#0550AE",
+        card_bg="#F5F5F7",
+        fg="#1A1A1A",
+        sub="#4A4A4A",
+        acc="#0066FF",
+        acc_dim="#0052CC",
         onacc="#FFFFFF",
-        border="#D0D7DE",
+        border="#D8D8D8",
         chip_bg="#FFFFFF",
-        chip_bd="#D0D7DE",
-        mute="#D0D7DE",
-        green="#1A7F37",
-        bar_primary_top="#F87171",
-        bar_primary_left="#EF4444",
-        bar_primary_right="#B91C1C",
+        chip_bd="#D0D0D0",
+        mute="#D0D0D0",
+        green="#00A854",
+        bar_primary_top="#66A3FF",
+        bar_primary_left="#0066FF",
+        bar_primary_right="#0052CC",
         bar_secondary_top="#FBBF24",
         bar_secondary_left="#F59E0B",
         bar_secondary_right="#B45309",
-        bar_other_top="#D1D5DB",
-        bar_other_left="#9CA3AF",
-        bar_other_right="#6B7280",
+        bar_other_top="#E0E0E0",
+        bar_other_left="#C8C8C8",
+        bar_other_right="#B0B0B0",
     ),
 }
 
@@ -608,7 +620,12 @@ def text_d(s, x, y, u):
         if ch == " ":
             cx += adv(ch, u)
             continue
-        g = GLYPHS.get(ch, GLYPHS["?"])
+        if ch in ("·", "•", "‧", "∙"):
+            ch = "·"
+        g = GLYPHS.get(ch)
+        if not g:
+            cx += adv(" ", u)
+            continue
         for r, row in enumerate(g):
             c = 0
             while c < 5:
@@ -664,9 +681,9 @@ class Svg:
     def notched(s, x, y, w, h, u, fill):
         s.path(rd(x + u, y, w - 2*u, h) + rd(x, y + u, w, h - 2*u), fill)
 
-    def box(s, x, y, w, h, fill, border, u=2):
+    def box(s, x, y, w, h, fill, border, u=3):
         s.notched(x, y, w, h, u, border)
-        s.notched(x + u, y + u, w - 2*u, h - 2*u, u, fill)
+        s.notched(x + 2, y + 2, w - 4, h - 4, u, fill)
 
     def dotted_line(s, x0, x1, y, step=6, dot=2, fill=None):
         if fill is None:
@@ -694,7 +711,7 @@ class Svg:
         pad = 12 if u == 1 else 14
         w = tw(label, u) + pad
         h = 7*u + 8
-        s.box(x, y, w, h, T["acc"] if hl else T["chip_bg"], T["acc"] if hl else T["chip_bd"], u=1)
+        s.box(x, y, w, h, T["acc"] if hl else T["chip_bg"], T["acc"] if hl else T["chip_bd"], u=2)
         fg = T["onacc"] if hl else (T["fg"] if u >= 2 else T["sub"])
         s.text(x + pad//2, y + 4, label, u, fg)
         return w
@@ -740,7 +757,7 @@ def hero(tn):
     T = THEMES[tn]
     W, H = 800, 160
     s = Svg(W, H, "Rizky Rachma Putri - IT Student | Network & Web Developer", T)
-    s.box(0, 0, W, H, T["card_bg"], T["border"], u=2)
+    s.box(0, 0, W, H, T["card_bg"], T["border"], u=4)
 
     # Top status bar
     s.rect(20, 13, 6, 6, T["green"])
@@ -751,7 +768,7 @@ def hero(tn):
     # Left content
     s.text(24, 38, "// IDENTITY // PLAYER_01", 1, T["acc"])
     s.text(24, 54, "RIZKY RACHMA PUTRI", 3, T["fg"])
-    s.text(24, 86, "IT STUDENT  ·  NETWORK & WEB DEVELOPER", 2, T["sub"])
+    s.text(24, 86, "IT STUDENT // NETWORK & WEB DEVELOPER", 2, T["sub"])
 
     # Badges row
     bx = 24
@@ -763,7 +780,7 @@ def hero(tn):
     # Right avatar box
     aw, ah = 90, 110
     ax, ay = W - aw - 20, 36
-    s.box(ax, ay, aw, ah, T["bg"], T["border"], u=2)
+    s.box(ax, ay, aw, ah, T["bg"], T["border"], u=3)
     s.text(ax + aw//2, ay + 8, "AVATAR", 1, T["sub"], anchor="m")
     s.dotted_line(ax + 8, ax + aw - 8, ay + 20, step=4, dot=1)
     s.sprite(CHAR, char_pal(T), ax + (aw - 42)//2, ay + 32, 3, BOB)
@@ -796,7 +813,7 @@ def button(tn, label, primary=False):
     s = Svg(W, H, label, T)
     bg = T["acc"] if primary else T["card_bg"]
     bd = T["acc"] if primary else T["border"]
-    s.box(0, 0, W, H, bg, bd, u=2)
+    s.box(0, 0, W, H, bg, bd, u=3)
     fg = T["onacc"] if primary else T["fg"]
     s.text(W // 2, 12, "> " + label, 2, fg, anchor="m")
     return s.out()
@@ -804,10 +821,10 @@ def button(tn, label, primary=False):
 
 PROJECTS = [
     ("01", "SCRAPING ARTIKEL NEWS", "ACTIVE",
-     ["AGRO-NEWS SCRAPING PIPELINE WITH AI FILTERING", "SPOKESPERSON ENTITY MAPPER & EXCEL EXPORT"],
+     ["AGRO-NEWS SCRAPING PIPELINE // AI RELEVANCE CLASSIFIER", "SPOKESPERSON ENTITY MAPPER & STRUCTURED EXCEL EXPORT"],
      ["PYTHON", "GEMINI API", "EXA.AI", "PANDAS"]),
     ("02", "SERKOM BNSP SPORT CENTER", "CERTIFIED",
-     ["COURT RESERVATION & VENUE MANAGEMENT SYSTEM", "SUPABASE POSTGRESQL BACKEND, PDF & EXCEL EXPORT"],
+     ["COURT RESERVATION & VENUE MANAGEMENT SYSTEM", "SUPABASE POSTGRESQL BACKEND // PDF & EXCEL REPORTING"],
      ["REACT 19", "VITE", "SUPABASE", "TAILWIND"]),
 ]
 
@@ -817,7 +834,7 @@ def project(tn, i):
     num, name, status, desc, chips = PROJECTS[i]
     W, H = 395, 130
     s = Svg(W, H, f"Project {num}: {name}", T)
-    s.box(0, 0, W, H, T["card_bg"], T["border"], u=2)
+    s.box(0, 0, W, H, T["card_bg"], T["border"], u=3)
 
     # Header row
     s.text(16, 14, f"[{num}]", 1, T["acc"])
@@ -856,10 +873,10 @@ LANG_DATA = [
 ]
 
 STACK_SECTIONS = [
-    ("01", "BACKEND SYSTEMS", "PYTHON · LARAVEL · SUPABASE · POSTGRESQL · MYSQL"),
-    ("02", "PRODUCT INTERFACE", "TYPESCRIPT · JAVASCRIPT · REACT 19 · NEXT.JS · TAILWIND CSS"),
-    ("03", "WORKFLOW & OPS", "GIT · GITHUB ACTIONS · VITE · REST API · DOCKER"),
-    ("04", "EXTENDING NEXT", "MIKROTIK MTCNA · COMPUTER VISION · OPENCV · AI AGENTS"),
+    ("01", "BACKEND SYSTEMS", "PYTHON / LARAVEL / SUPABASE / POSTGRESQL / MYSQL"),
+    ("02", "PRODUCT INTERFACE", "TYPESCRIPT / JAVASCRIPT / REACT 19 / NEXT.JS / TAILWIND CSS"),
+    ("03", "WORKFLOW & OPS", "GIT / GITHUB ACTIONS / VITE / REST API / DOCKER"),
+    ("04", "EXTENDING NEXT", "MIKROTIK MTCNA / COMPUTER VISION / OPENCV / AI AGENTS"),
 ]
 
 
@@ -867,9 +884,9 @@ def skills(tn):
     T = THEMES[tn]
     W, H = 800, 244
     s = Svg(W, H, "Language Distribution & Working Stack", T)
-    s.box(0, 0, W, H, T["card_bg"], T["border"], u=2)
+    s.box(0, 0, W, H, T["card_bg"], T["border"], u=4)
 
-    # ==================== LEFT PANE: Language Distribution ====================
+    # Left pane: Language Distribution
     s.text(24, 16, "LANGUAGE DISTRIBUTION", 2, T["fg"])
     s.text(376, 18, "6 ORIGINAL REPOS (8 PUBLIC)", 1, T["sub"], anchor="r")
     s.dotted_line(24, 376, 34, step=6, dot=2)
@@ -891,12 +908,12 @@ def skills(tn):
         s.text(cx, baseline_y + bar_d + 10, lab, 1, T["sub"], anchor="m")
 
     # Source attribution at bottom
-    s.text(24, 224, "SOURCE: GITHUB.COM/RIZKYRACHMA PUBLIC REPOS · 2026", 1, T["sub"])
+    s.text(24, 224, "SOURCE: GITHUB.COM/RIZKYRACHMA PUBLIC REPOS // 2026", 1, T["sub"])
 
-    # ==================== CENTER DIVIDER ====================
+    # Center vertical divider
     s.dotted_line_v(395, 16, 228, step=6, dot=2)
 
-    # ==================== RIGHT PANE: Working Stack ====================
+    # Right pane: Working Stack
     s.text(415, 16, "WORKING STACK", 2, T["fg"])
     s.text(776, 18, "DAILY TOOLS", 1, T["acc"], anchor="r")
     s.dotted_line(415, 776, 34, step=6, dot=2)
@@ -916,14 +933,14 @@ def footer(tn):
     T = THEMES[tn]
     W, H = 800, 64
     s = Svg(W, H, "Profile Footer", T)
-    s.box(0, 0, W, H, T["card_bg"], T["border"], u=2)
+    s.box(0, 0, W, H, T["card_bg"], T["border"], u=3)
 
     # Mini avatar on left
     s.sprite(CHAR, char_pal(T), 20, 14, 2)
 
     # Footer text
     s.text(60, 16, "RIZKY RACHMA PUTRI // GITHUB PROFILE", 2, T["fg"])
-    s.text(60, 36, "OPEN FOR COLLABORATION & INQUIRIES  ·  RIZKYRACHMA292@GMAIL.COM", 1, T["sub"])
+    s.text(60, 36, "OPEN FOR COLLABORATION // RIZKYRACHMA292@GMAIL.COM", 1, T["sub"])
 
     # Blinking prompt on right
     s.text(W - 20, 24, "SYSTEM: READY _", 2, T["acc"], anchor="r", anim=BLINK)
@@ -952,7 +969,7 @@ def main():
             path = os.path.join(OUT, f"{name}-{tn}.svg")
             with open(path, "w", encoding="utf-8") as f:
                 f.write(svg)
-    print("Generated all minimalist pixel assets successfully!")
+    print("Generated all pixel art design system assets successfully!")
 
 
 if __name__ == "__main__":
