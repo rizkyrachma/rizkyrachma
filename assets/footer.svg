@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="90" viewBox="0 0 900 90" role="img" aria-label="Case closed for now">
+  <title>Case Closed For Now</title>
+  <defs>
+    <style>
+      .mono { font-family: 'Courier New', Consolas, Menlo, monospace; }
+    </style>
+    <clipPath id="footerClip">
+      <rect width="900" height="90" rx="12" />
+    </clipPath>
+    <pattern id="policeTape" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="28" fill="#ffc83d" />
+      <rect x="14" width="14" height="28" fill="#0b1220" />
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#footerClip)">
+    <!-- Top police tape -->
+    <rect x="0" y="0" width="900" height="22" fill="url(#policeTape)" />
+    <!-- Dark footer body -->
+    <rect x="0" y="22" width="900" height="68" fill="#0b1220" />
+    <line x1="0" y1="22" x2="900" y2="22" stroke="#ffc83d" stroke-width="1.2" stroke-opacity="0.75" />
+
+    <!-- Closing copy -->
+    <text x="450" y="54" class="mono" fill="#e8eefc" font-size="13.5" text-anchor="middle">Kasus berikutnya sedang menunggu. Terima kasih sudah mampir ke kantor detektif ini.</text>
+    <text x="450" y="75" class="mono" fill="#8da2c9" font-size="11.5" letter-spacing="1.6" text-anchor="middle">// CASE CLOSED FOR NOW //</text>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="88.5" rx="12" fill="none" stroke="#1e3561" stroke-width="1.5" />
+</svg>

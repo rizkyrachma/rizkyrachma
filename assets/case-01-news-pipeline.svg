@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="170" viewBox="0 0 860 170" role="img" aria-label="Case 01 Agro-News Scraping Pipeline">
+  <title>Case 01: Agro-News Scraping Pipeline</title>
+  <defs>
+    <style>
+      .mono { font-family: 'Courier New', Consolas, Menlo, monospace; }
+    </style>
+    <clipPath id="cardClip">
+      <rect width="860" height="170" rx="12" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Left dark panel -->
+    <rect x="0" y="0" width="150" height="170" fill="#0b1220" />
+    <!-- Right content panel -->
+    <rect x="150" y="0" width="710" height="170" fill="#111c33" />
+    <!-- Vertical status divider -->
+    <rect x="150" y="0" width="3" height="170" fill="#1e5bff" />
+
+    <!-- Left panel content -->
+    <text x="75" y="54" class="mono" fill="#ffc83d" font-size="13" font-weight="700" letter-spacing="1.8" text-anchor="middle">CASE 01</text>
+    <text x="75" y="106" class="mono" fill="#e53935" font-size="48" font-weight="700" text-anchor="middle">?</text>
+    <text x="75" y="138" class="mono" fill="#8da2c9" font-size="9.5" font-weight="700" letter-spacing="0.6" text-anchor="middle">UNDER INVESTIGATION</text>
+
+    <!-- Right panel header -->
+    <text x="176" y="42" class="mono" fill="#e8eefc" font-size="18.5" font-weight="700" letter-spacing="0.6">AGRO-NEWS SCRAPING PIPELINE</text>
+    <text x="176" y="62" class="mono" fill="#8da2c9" font-size="12.5">Ditjen Industri Agro, Kemenperin</text>
+
+    <!-- Tilted status stamp -->
+    <g transform="translate(788, 35) rotate(-3)">
+      <rect x="-48" y="-16" width="96" height="32" rx="5" fill="#0b1220" fill-opacity="0.6" stroke="#1e5bff" stroke-width="2" />
+      <text x="0" y="5" class="mono" fill="#4d88ff" font-size="13" font-weight="700" letter-spacing="2" text-anchor="middle">ACTIVE</text>
+    </g>
+
+    <!-- Evidence rows -->
+    <g class="mono" font-size="12.5">
+      <text x="176" y="96" fill="#ffc83d" font-weight="700" letter-spacing="0.5">MASALAH</text>
+      <text x="262" y="96" fill="#e8eefc">Memantau berita industri agro secara manual memakan banyak waktu.</text>
+
+      <text x="176" y="120" fill="#ffc83d" font-weight="700" letter-spacing="0.5">SOLUSI</text>
+      <text x="262" y="120" fill="#e8eefc">Scraping otomatis, klasifikasi relevansi AI, dan pemetaan narasumber.</text>
+
+      <text x="176" y="144" fill="#ffc83d" font-weight="700" letter-spacing="0.5">BUKTI</text>
+      <text x="262" y="144" fill="#4d88ff" font-weight="700">Python / Gemini API / Exa.ai / Pandas / Excel export</text>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="858.5" height="168.5" rx="12" fill="none" stroke="#1e3561" stroke-width="1.5" />
+</svg>
