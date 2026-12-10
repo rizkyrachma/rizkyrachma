@@ -25,7 +25,13 @@
 <br/>
 
 <img src="assets/h-lencana.svg" alt="Lencana Detektif" width="100%" />
-<img src="assets/lencana.svg" alt="Sertifikasi dan Lencana Detektif" width="100%" />
+
+<p align="center">
+  <a href="https://drive.google.com/file/d/1RL7Aq1xM3VmmE9kSR18kvwVfp_bfmw61/view?usp=drive_link"><img src="assets/lencana-01-mtcna.svg" alt="Sertifikat MTCNA - MikroTik Certified Network Associate" width="49%" /></a>
+  <a href="https://drive.google.com/file/d/1KCw_crihIzLPJQeMU7bunf2l_NTBnhj5/view?usp=drive_link"><img src="assets/lencana-02-opencv.svg" alt="Sertifikat OpenCV Bootcamp - Certificate of Excellence" width="49%" /></a>
+  <a href="https://drive.google.com/file/d/1Uo6-MbMWgdfBDZcJyH_atP3uGTRZhkFz/view?usp=drive_link"><img src="assets/lencana-03-cybersecurity.svg" alt="Sertifikat Introduction to Cybersecurity - Cisco Networking Academy" width="49%" /></a>
+  <a href="https://drive.google.com/file/d/1uAn-SnwP1s90FXP8eU5uQcFw7gfu78qM/view?usp=drive_link"><img src="assets/lencana-04-hki-rewaste.svg" alt="Sertifikat HKI Aplikasi Program Recycle Waste (REWASTE)" width="49%" /></a>
+</p>
 
 <br/>
 
