@@ -24,7 +24,7 @@
 
     <!-- Right panel header -->
     <text x="176" y="38" class="mono" fill="#e8eefc" font-size="18.5" font-weight="700" letter-spacing="0.6">SM SPORT CENTER</text>
-    <text x="176" y="57" class="mono" fill="#8da2c9" font-size="12.5">Sistem reservasi lapangan olahraga</text>
+    <text x="176" y="57" class="mono" fill="#8da2c9" font-size="12.5">Sports court reservation system</text>
 
     <!-- Tilted status stamp -->
     <g transform="translate(778, 35) rotate(-3)">
@@ -34,13 +34,13 @@
 
     <!-- Evidence rows -->
     <g class="mono" font-size="12.5">
-      <text x="176" y="86" fill="#ffc83d" font-weight="700" letter-spacing="0.5">MASALAH</text>
-      <text x="262" y="86" fill="#e8eefc">Reservasi lapangan dan pengelolaan venue perlu sistem terpusat.</text>
+      <text x="176" y="86" fill="#ffc83d" font-weight="700" letter-spacing="0.5">PROBLEM</text>
+      <text x="262" y="86" fill="#e8eefc">Court bookings and venue operations needed a centralized system.</text>
 
-      <text x="176" y="108" fill="#ffc83d" font-weight="700" letter-spacing="0.5">SOLUSI</text>
-      <text x="262" y="108" fill="#e8eefc">Web reservasi full-stack dengan autentikasi, API, dan automasi Cron.</text>
+      <text x="176" y="108" fill="#ffc83d" font-weight="700" letter-spacing="0.5">SOLUTION</text>
+      <text x="262" y="108" fill="#e8eefc">Full-stack booking platform with auth, APIs, and Cron automation.</text>
 
-      <text x="176" y="130" fill="#ffc83d" font-weight="700" letter-spacing="0.5">BUKTI</text>
+      <text x="176" y="130" fill="#ffc83d" font-weight="700" letter-spacing="0.5">EVIDENCE</text>
       <text x="262" y="130" fill="#4d88ff" font-size="11.5" font-weight="700">Next.js (App Router) / React / TypeScript / Node.js / Drizzle ORM</text>
       <text x="262" y="148" fill="#4d88ff" font-size="11.5" font-weight="700">PostgreSQL (Neon) / Auth.js / REST API / Vercel (Blob, Cron Jobs) / Git/GitHub</text>
     </g>

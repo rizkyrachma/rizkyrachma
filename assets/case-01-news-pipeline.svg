@@ -24,7 +24,7 @@
 
     <!-- Right panel header -->
     <text x="176" y="42" class="mono" fill="#e8eefc" font-size="18.5" font-weight="700" letter-spacing="0.6">AGRO-NEWS SCRAPING PIPELINE</text>
-    <text x="176" y="62" class="mono" fill="#8da2c9" font-size="12.5">Ditjen Industri Agro, Kemenperin</text>
+    <text x="176" y="62" class="mono" fill="#8da2c9" font-size="12.5">Directorate General of Agro Industry, Ministry of Industry</text>
 
     <!-- Tilted status stamp -->
     <g transform="translate(788, 35) rotate(-3)">
@@ -34,13 +34,13 @@
 
     <!-- Evidence rows -->
     <g class="mono" font-size="12.5">
-      <text x="176" y="96" fill="#ffc83d" font-weight="700" letter-spacing="0.5">MASALAH</text>
-      <text x="262" y="96" fill="#e8eefc">Memantau berita industri agro secara manual memakan banyak waktu.</text>
+      <text x="176" y="96" fill="#ffc83d" font-weight="700" letter-spacing="0.5">PROBLEM</text>
+      <text x="262" y="96" fill="#e8eefc">Monitoring agro-industry news manually takes significant time.</text>
 
-      <text x="176" y="120" fill="#ffc83d" font-weight="700" letter-spacing="0.5">SOLUSI</text>
-      <text x="262" y="120" fill="#e8eefc">Scraping otomatis, klasifikasi relevansi AI, dan pemetaan narasumber.</text>
+      <text x="176" y="120" fill="#ffc83d" font-weight="700" letter-spacing="0.5">SOLUTION</text>
+      <text x="262" y="120" fill="#e8eefc">Automated scraping, AI relevance scoring, and spokesperson mapping.</text>
 
-      <text x="176" y="144" fill="#ffc83d" font-weight="700" letter-spacing="0.5">BUKTI</text>
+      <text x="176" y="144" fill="#ffc83d" font-weight="700" letter-spacing="0.5">EVIDENCE</text>
       <text x="262" y="144" fill="#4d88ff" font-weight="700">Python / Gemini API / Exa.ai / Pandas / Excel export</text>
     </g>
   </g>

@@ -57,7 +57,7 @@
     <text x="38" y="128" class="mono" fill="#4d88ff" font-size="18" font-weight="700" letter-spacing="0.8">Network &amp; Web Developer</text>
 
     <!-- Tagline -->
-    <text x="38" y="164" class="mono" fill="#8da2c9" font-size="13.5" font-style="italic">&quot;Kebenaran selalu satu, dan biasanya ada di log error.&quot;</text>
+    <text x="38" y="164" class="mono" fill="#8da2c9" font-size="13.5" font-style="italic">&quot;There is only one truth, and it is usually in the error log.&quot;</text>
 
     <!-- Info chips -->
     <g class="mono" font-size="11.5" font-weight="700" letter-spacing="0.6">

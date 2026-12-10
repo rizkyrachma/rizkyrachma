@@ -24,7 +24,7 @@
 
     <!-- Right panel header -->
     <text x="176" y="42" class="mono" fill="#e8eefc" font-size="18.5" font-weight="700" letter-spacing="0.6">PETIT PLANET WIKI</text>
-    <text x="176" y="62" class="mono" fill="#8da2c9" font-size="12.5">Wiki fan-made untuk game Petit Planet</text>
+    <text x="176" y="62" class="mono" fill="#8da2c9" font-size="12.5">Fan-made wiki for Petit Planet game</text>
 
     <!-- Tilted status stamp -->
     <g transform="translate(768, 35) rotate(-3)">
@@ -34,13 +34,13 @@
 
     <!-- Evidence rows -->
     <g class="mono" font-size="12.5">
-      <text x="176" y="96" fill="#ffc83d" font-weight="700" letter-spacing="0.5">MASALAH</text>
-      <text x="262" y="96" fill="#e8eefc">Info guide, item, dan NPC game tersebar dan sulit dicari.</text>
+      <text x="176" y="96" fill="#ffc83d" font-weight="700" letter-spacing="0.5">PROBLEM</text>
+      <text x="262" y="96" fill="#e8eefc">Game guides, items, and NPC info were scattered and hard to find.</text>
 
-      <text x="176" y="120" fill="#ffc83d" font-weight="700" letter-spacing="0.5">SOLUSI</text>
-      <text x="262" y="120" fill="#e8eefc">Wiki terstruktur dengan data dari API Miracle Parade.</text>
+      <text x="176" y="120" fill="#ffc83d" font-weight="700" letter-spacing="0.5">SOLUTION</text>
+      <text x="262" y="120" fill="#e8eefc">Structured wiki powered by data from the Miracle Parade API.</text>
 
-      <text x="176" y="144" fill="#ffc83d" font-weight="700" letter-spacing="0.5">BUKTI</text>
+      <text x="176" y="144" fill="#ffc83d" font-weight="700" letter-spacing="0.5">EVIDENCE</text>
       <text x="262" y="144" fill="#4d88ff" font-weight="700">TypeScript / Miracle Parade API / REST</text>
     </g>
   </g>
