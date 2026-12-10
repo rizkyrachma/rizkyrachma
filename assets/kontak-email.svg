@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="40" viewBox="0 0 140 40" role="img" aria-label="EMAIL"><defs>
+<pattern id="hz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+<rect width="7" height="14" fill="#facc15"/><rect x="7" width="7" height="14" fill="#0a0f1a"/></pattern>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1a33"/><stop offset="1" stop-color="#070d1a"/></linearGradient>
+</defs><rect x="0.5" y="0.5" width="139" height="39" rx="6" fill="#d14836" stroke="#ffffff30"/><g transform="translate(14,8) scale(0.92)"><rect x="1" y="5" width="24" height="16" rx="2" fill="#e2e8f0"/><path d="M1 7l12 9 12-9" fill="none" stroke="#ef4444" stroke-width="2.2"/></g><text x="50" y="25" font-family="Courier New, Courier, monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#fff">EMAIL</text></svg>
